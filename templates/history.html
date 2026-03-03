@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Detection History</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: linear-gradient(to right, #1f1c2c, #928dab);
+            color: white;
+            text-align: center;
+        }
+
+        h1 {
+            margin-top: 40px;
+        }
+
+        table {
+            margin: 40px auto;
+            border-collapse: collapse;
+            width: 80%;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid rgba(255,255,255,0.4);
+        }
+
+        th {
+            background: rgba(0,0,0,0.3);
+        }
+
+        tr:hover {
+            background: rgba(255,255,255,0.15);
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 10px 20px;
+            text-decoration: none;
+            background: white;
+            color: #1f1c2c;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        a:hover {
+            background: #ddd;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Your Detection History</h1>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Gesture</th>
+        <th>Detection Type</th>
+        <th>Date & Time</th>
+    </tr>
+
+    {% for record in records %}
+    <tr>
+        <td>{{ record.id }}</td>
+        <td>{{ record.gesture }}</td>
+        <td>{{ record.detection_type }}</td>
+        <td>{{ record.timestamp.strftime("%d-%m-%Y %H:%M:%S") }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<a href="/">⬅ Back to Home</a>
+
+</body>
+</html>

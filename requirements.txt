@@ -1,0 +1,7 @@
+Flask
+Flask-SQLAlchemy
+gunicorn
+opencv-python-headless
+mediapipe
+joblib
+numpy

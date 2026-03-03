@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SignaSense</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #1f1c2c, #928dab);
+            color: white;
+            text-align: center;
+        }
+
+        h1 {
+            margin-top: 20px;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .video-box {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        .result-box {
+            background: rgba(255,255,255,0.1);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            width: 300px;
+        }
+
+        .result-text {
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            background: linear-gradient(to right, #00c6ff, #0072ff);
+            color: white;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+
+<h1>SignaSense - AI Sign Language Detector</h1>
+
+<div class="container">
+
+    <div class="video-box">
+        <img src="{{ url_for('video') }}" width="600">
+    </div>
+
+    <div class="result-box">
+        <div class="result-text" id="result">Detecting...</div>
+        <button onclick="speakGesture()">🔊 Speak</button>
+    </div>
+
+</div>
+
+<a href="/" style="text-decoration:none;">
+    <button style="
+        margin-top:20px;
+        padding:10px 25px;
+        font-size:16px;
+        border-radius:30px;
+        border:none;
+        background: linear-gradient(to right, #ff512f, #dd2476);
+        color:white;
+        cursor:pointer;
+    ">
+        ⬅ Back to Home
+    </button>
+</a>
+
+<script>
+let lastGesture = "";
+
+async function updateGesture() {
+    const response = await fetch('/get_gesture');
+    const data = await response.json();
+    const currentGesture = data.gesture;
+
+    document.getElementById("result").innerText = currentGesture;
+
+    // Auto speak when gesture changes
+    if (currentGesture !== lastGesture && currentGesture !== "Detecting...") {
+        speakText(currentGesture);
+        lastGesture = currentGesture;
+    }
+}
+
+setInterval(updateGesture, 1000);
+
+function speakGesture() {
+    const text = document.getElementById("result").innerText;
+    speakText(text);
+}
+
+function speakText(text) {
+    const speech = new SpeechSynthesisUtterance(text);
+    window.speechSynthesis.speak(speech);
+}
+</script>
+
+</body>
+</html>
